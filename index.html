@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio de Evidencias - App Web</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">
+                <span class="icon">&#128218;</span>
+                <h1>Portafolio de Evidencias</h1>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <nav class="nav-desktop">
+                <button onclick="navegarA('inicio')" id="btn-inicio" class="nav-btn active">Inicio</button>
+                <button onclick="navegarA('perfil')" id="btn-perfil" class="nav-btn">Mi Perfil</button>
+                <button onclick="navegarA('equipo')" id="btn-equipo" class="nav-btn">Equipo</button>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <nav class="nav-mobile" id="navMobile">
+            <button onclick="navegarA('inicio'); toggleMenu()">Inicio</button>
+            <button onclick="navegarA('perfil'); toggleMenu()">Mi Perfil</button>
+            <button onclick="navegarA('equipo'); toggleMenu()">Equipo</button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Sección Inicio -->
+        <section id="seccion-inicio" class="seccion active">
+            <div class="hero">
+                <span class="hero-icon">&#128218;</span>
+                <h2>Portafolio de Evidencias</h2>
+                <p class="subtitle">Aplicaciones Web</p>
+                <p class="year">Modalidad Dual - 2026</p>
+            </div>
+
+            <div class="info-cards">
+                <div class="card">
+                    <h3>&#128218; Sobre este Portafolio</h3>
+                    <p>Este portafolio documenta el aprendizaje y desarrollo de competencias en la materia de Aplicaciones Web, organizado por unidades y evidencias.</p>
+                </div>
+                <div class="card">
+                    <h3>&#127919; Estructura</h3>
+                    <ul>
+                        <li>&bull; 4 Unidades de aprendizaje</li>
+                        <li>&bull; Sección Saber (teoría)</li>
+                        <li>&bull; Sección Saber Hacer (práctica)</li>
+                        <li>&bull; Trabajo en equipo dual</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="unidades-section">
+                <h3>Unidades Disponibles</h3>
+                <div class="unidades-grid">
+                    <div class="unidad-card" onclick="abrirUnidad('U1')">
+                        <span class="icon">&#128193;</span>
+                        <h4>Unidad 1</h4>
+                        <p class="unidad-nombre">Introducción al Desarrollo Web Orientado a Servicios</p>
+                    </div>
+                    <div class="unidad-card" onclick="abrirUnidad('U2')">
+                        <span class="icon">&#128193;</span>
+                        <h4>Unidad 2</h4>
+                        <p class="unidad-nombre">Implementación de Interfaz de Programación de Aplicaciones (API)</p>
+                    </div>
+                    <div class="unidad-card" onclick="abrirUnidad('U3')">
+                        <span class="icon">&#128193;</span>
+                        <h4>Unidad 3</h4>
+                        <p class="unidad-nombre">Desarrollo de una Interfaz de Programación de Aplicaciones (API)</p>
+                    </div>
+                    <div class="unidad-card" onclick="abrirUnidad('U4')">
+                        <span class="icon">&#128193;</span>
+                        <h4>Unidad 4</h4>
+                        <p class="unidad-nombre">Implementación</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Perfil -->
+        <section id="seccion-perfil" class="seccion">
+            <div class="form-container">
+                <h2>&#128100; Mi Perfil</h2>
+                
+                <div class="profile-image-section">
+                    <div class="image-preview" id="profileImagePreview">
+                        <span class="icon-placeholder">&#128100;</span>
+                    </div>
+                    <label class="btn-upload">
+                        &#128228; Subir Imagen
+                        <input type="file" id="profileImageInput" accept="image/*" onchange="cargarImagen(event, 'profile')">
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label>Nombre Completo</label>
+                    <input type="text" id="profileNombre" placeholder="Tu nombre">
+                </div>
+
+                <div class="form-group">
+                    <label>Matrícula</label>
+                    <input type="text" id="profileMatricula" placeholder="Tu matrícula">
+                </div>
+
+                <div class="form-group">
+                    <label>Carrera</label>
+                    <input type="text" id="profileCarrera" placeholder="Ingeniería en...">
+                </div>
+
+                <div class="form-group">
+                    <label>Semestre</label>
+                    <input type="text" id="profileSemestre" placeholder="Semestre actual">
+                </div>
+
+                <div class="alert-success">
+                    <span class="alert-icon">&#10004;</span>
+                    <span>Los cambios se guardan automáticamente</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Equipo -->
+        <section id="seccion-equipo" class="seccion">
+            <div class="form-container">
+                <h2>&#128101; Integrantes del Equipo</h2>
+                
+                <div class="team-grid">
+                    <!-- Integrante 1 -->
+                    <div class="team-member">
+                        <div class="image-preview" id="member1ImagePreview">
+                            <span class="icon-placeholder">&#128100;</span>
+                        </div>
+                        <label class="btn-upload">
+                            &#128228; Subir Foto
+                            <input type="file" accept="image/*" onchange="cargarImagen(event, 'member1')">
+                        </label>
+                        <div class="form-group">
+                            <input type="text" id="member1Nombre" placeholder="Nombre completo">
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="member1Matricula" placeholder="Matrícula">
+                        </div>
+                    </div>
+
+                    <!-- Integrante 2 -->
+                    <div class="team-member">
+                        <div class="image-preview" id="member2ImagePreview">
+                            <span class="icon-placeholder">&#128100;</span>
+                        </div>
+                        <label class="btn-upload">
+                            &#128228; Subir Foto
+                            <input type="file" accept="image/*" onchange="cargarImagen(event, 'member2')">
+                        </label>
+                        <div class="form-group">
+                            <input type="text" id="member2Nombre" placeholder="Nombre completo">
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="member2Matricula" placeholder="Matrícula">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert-success">
+                    <span class="alert-icon">&#10004;</span>
+                    <span>Los cambios se guardan automáticamente</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Unidades -->
+        <section id="seccion-unidades" class="seccion">
+            <button class="btn-back" onclick="volverInicio()">&larr; Volver a unidades</button>
+            
+            <h2 id="unidadTitulo">Unidad</h2>
+            <p class="subtitle" id="unidadDescripcion"></p>
+
+            <div class="subsecciones-grid">
+                <div class="subseccion-card" onclick="abrirSubseccion('Saber')">
+                    <span class="icon">&#129504;</span>
+                    <h3>Saber</h3>
+                    <p>Conocimientos teóricos</p>
+                </div>
+                <div class="subseccion-card" onclick="abrirSubseccion('Saber Hacer')">
+                    <span class="icon">&#128187;</span>
+                    <h3>Saber Hacer</h3>
+                    <p>Prácticas y ejercicios</p>
+                </div>
+            </div>
+
+            <div id="evidenciaEditor" class="evidencia-editor" style="display: none;">
+                <h3 id="evidenciaTitulo">Evidencia</h3>
+                
+                <!-- Sección de archivos -->
+                <div class="archivos-section">
+                    <div class="archivos-header">
+                        <h4>📎 Archivos Adjuntos</h4>
+                        <label class="btn-upload-archivo">
+                            📁 Subir PDF/Word
+                            <input type="file" id="archivoInput" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onchange="subirArchivo(event)">
+                        </label>
+                    </div>
+                    <div id="listaArchivos" class="lista-archivos">
+                        <p class="no-archivos">No hay archivos adjuntos</p>
+                    </div>
+                </div>
+
+                <!-- Editor de texto -->
+                <div class="form-group">
+                    <label>Descripción de la evidencia</label>
+                    <textarea id="evidenciaTexto" rows="15" placeholder="Escribe aquí las evidencias...
+
+Puedes incluir:
+- Resúmenes de temas
+- Conceptos aprendidos
+- Prácticas realizadas
+- Código desarrollado
+- Reflexiones
+- Enlaces a proyectos"></textarea>
+                </div>
+                <div class="alert-success">
+                    <span class="alert-icon">&#128190;</span>
+                    <span>Guardado automáticamente - <span id="charCount">0</span> caracteres</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Portafolio de Evidencias - Aplicaciones Web 2026</p>
+        <p class="small">Datos guardados en tu navegador local</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
